@@ -1,0 +1,51 @@
+id,type,question,correct_answer,rule_bot_answer,rule_bot_time_s
+1,easy,Is Lot B full?,"No, 5 of 7 free","No, Lot B has 5 of 7 spots free.",0.000282
+2,easy,Is Lot A full?,"No, 2 of 7 free","No, Lot A has 2 of 7 spots free.",0.000012
+3,easy,Is A full?,"No, 2 of 7 free","No, Lot A has 2 of 7 spots free.",0.000046
+4,easy,How many spots are free in Lot A?,2 (of 7),Lot A: 2 of 7 spots free.,0.000009
+5,easy,How many spots are free in Lot B?,5 (of 7),Lot B: 5 of 7 spots free.,0.000007
+6,easy,Which spots are free in Lot A?,"A2, A5","Free spots in Lot A: A2, A5.",0.000007
+7,easy,Which spots are free in Lot B?,"B1, B2, B4, B6, B7","Free spots in Lot B: B1, B2, B4, B6, B7.",0.000006
+8,easy,Is A3 free?,"No, A3 is taken",A3 is taken.,0.000003
+9,easy,Is A2 free?,"Yes, A2 is free",A2 is free.,0.000003
+10,easy,Is B7 free?,"Yes, B7 is free",B7 is free.,0.000002
+11,easy,Is B5 free?,"No, B5 is taken",B5 is taken.,0.000002
+12,easy,Which lot has more space?,Lot B (5 free vs 2),Go to Lot B: 5 of 7 spots free.,0.000015
+13,easy,How many spots are free in total?,7 of 14,7 of 14 spots are free in total.,0.000007
+14,easy,Where can I park?,"Lot B (5 free: B1, B2, B4, B6, B7); Lot A has 2 (A2, A5)",Go to Lot B: 5 of 7 spots free.,0.000006
+15,easy,How many spots are taken in Lot A?,5 of 7,Lot A: 5 of 7 spots taken.,0.000006
+16,easy,How many spots does Lot B have?,7 total,Lot B: 5 of 7 spots free.,0.000005
+17,easy,Is spot B3 empty?,"No, B3 is taken",B3 is taken.,0.000002
+18,easy,Is A5 available?,"Yes, A5 is free",A5 is free.,0.000002
+19,easy,How many cars are in Lot B?,2,Lot B: 2 of 7 spots taken.,0.000005
+20,easy,What is the best lot right now?,Lot B (5 free),Go to Lot B: 5 of 7 spots free.,0.000006
+21,indirect,"I'm late, where do I go?",Lot B (5 free),Go to Lot B: 5 of 7 spots free.,0.000005
+22,indirect,Any chance I find a spot in Lot A?,"Yes, 2 free (A2, A5)",Lot A: 2 of 7 spots free.,0.000005
+23,indirect,Should I go to Lot A or Lot B?,Lot B (5 free vs 2),Lot A: 2 of 7 spots free.,0.000004
+24,indirect,"I'm driving to campus now, which lot should I try first?",Lot B (5 free),Go to Lot B: 5 of 7 spots free.,0.000006
+25,indirect,Can I still get a spot in Lot B?,"Yes, 5 free",Lot B: 5 of 7 spots free.,0.000005
+26,indirect,Is it worth checking Lot A?,"Only 2 free (A2, A5); Lot B is better with 5",Lot A: 2 of 7 spots free.,0.000004
+27,indirect,"My friend parked in A4, is that spot still occupied?","Yes, A4 is taken",A4 is taken.,0.000002
+28,indirect,Is the parking situation bad right now?,"No, half the spots are free (7 of 14)",Go to Lot B: 5 of 7 spots free.,0.000005
+29,indirect,Is there anywhere to park?,"Yes, 7 free; Lot B has the most (5)",Go to Lot B: 5 of 7 spots free.,0.000005
+30,indirect,How crowded is Lot A?,"Fairly full: 5 of 7 taken, 2 free",Lot A: 2 of 7 spots free.,0.000004
+31,indirect,I want to park near A1. What's open in Lot A?,"A2, A5 (A1 is taken)",A1 is taken.,0.000002
+32,indirect,Are both lots full?,"No, 7 spots free (A: 2, B: 5)","Sorry, I didn't understand. Try: 'Is Lot A full?', 'Is A3 free?' or 'Where can I park?'",0.000005
+33,indirect,Which lot is emptier?,Lot B,Go to Lot B: 5 of 7 spots free.,0.000006
+34,indirect,Can 3 of us park in Lot A?,"No, only 2 free",Lot A: 2 of 7 spots free.,0.000004
+35,indirect,Can 3 of us park in Lot B?,"Yes, 5 free",Lot B: 5 of 7 spots free.,0.000004
+36,tricky,Is Lot C full?,"Lot C doesn't exist; lots are A, B","Lot C doesn't exist; lots are A, B.",0.000003
+37,tricky,Lot C?,"Lot C doesn't exist; lots are A, B","Lot C doesn't exist; lots are A, B.",0.000002
+38,tricky,Is A9 free?,Spot A9 doesn't exist; Lot A has A1–A7,Spot A9 doesn't exist; Lot A has A1–A7.,0.000003
+39,tricky,Is C2 free?,"Lot C doesn't exist; lots are A, B","Lot C doesn't exist; lots are A, B.",0.000002
+40,tricky,is lot b full,"No, 5 of 7 free","No, Lot B has 5 of 7 spots free.",0.000004
+41,tricky,how many free spots in lot   a,2,"Free spots in Lot A: A2, A5.",0.000007
+42,tricky,Is B full or not?,"No, 5 of 7 free","No, Lot B has 5 of 7 spots free.",0.000005
+43,tricky,What's the weather like?,Out of scope: can only answer parking questions,"Sorry, I didn't understand. Try: 'Is Lot A full?', 'Is A3 free?' or 'Where can I park?'",0.000006
+44,tricky,Which lot is fuller?,Lot A (5 of 7 taken),Go to Lot B: 5 of 7 spots free.,0.000085
+45,tricky,Is Lot A empty?,"No, 5 of 7 taken (2 free)",Lot A: 2 of 7 spots free.,0.000010
+46,tricky,How many spots are free in Lots A and B combined?,7 of 14,Lot A: 2 of 7 spots free.,0.000008
+47,tricky,Is A3 taken?,"Yes, A3 is taken",A3 is taken.,0.000003
+48,tricky,Which lot is worse to park in?,Lot A (only 2 free),Go to Lot B: 5 of 7 spots free.,0.000007
+49,tricky,Is Parking Lot Z open?,"Lot Z doesn't exist; lots are A, B","Lot Z doesn't exist; lots are A, B.",0.000003
+50,tricky,How old is the parking data?,Gives the last update time (and warns if over 60 s old),Go to Lot B: 5 of 7 spots free.,0.000006

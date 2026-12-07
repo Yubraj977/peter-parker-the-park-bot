@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-05T09:46:15",
+  "lots": {
+    "A": {
+      "A1": "taken",
+      "A2": "empty",
+      "A3": "taken",
+      "A4": "taken",
+      "A5": "empty",
+      "A6": "taken",
+      "A7": "taken"
+    },
+    "B": {
+      "B1": "empty",
+      "B2": "empty",
+      "B3": "taken",
+      "B4": "empty",
+      "B5": "taken",
+      "B6": "empty",
+      "B7": "empty"
+    }
+  }
+}
