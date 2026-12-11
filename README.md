@@ -62,14 +62,37 @@ flowchart LR
 A **Convolutional Neural Network** looks at one spot at a time (shrunk to 64×64 pixels) and answers *empty* or *taken*.
 
 ```
-spot picture → [Conv] → [Pool] → [Conv] → [Pool] → [Dense] → empty / taken
+spot picture → [Conv 16] → [Pool] → [Conv 32] → [Pool] → [Dense 64 + Dropout] → empty / taken
 ```
 
-**First training:** [CNRPark-EXT](http://cnrpark.it/), about 150,000 photos of real parking spots from security cameras, in sun ☀️, rain 🌧️ and cloud ☁️.
+- **Conv layers** learn simple patterns first (edges, colours), then car-like shapes
+- **Dropout (30%)** switches off random neurons while training, so the model can't just memorise
+- About **407,000** learned numbers, trained in Google Colab
 
-### ✅ 98.45% accurate on real parking-lot photos
+**Data:** [CNRPark-EXT](http://cnrpark.it/), photos of real parking spots from security cameras, in sun ☀️, rain 🌧️ and cloud ☁️.
 
-*(tested on 2,000 photos it had never seen)*
+| Split | Photos | Used for |
+| --- | --- | --- |
+| Train | 94,493 (we used a random **20,000** to train fast) | Learning |
+| Validation | 18,647 | Checking after every epoch, stopping early when it stops improving |
+| Test | 31,825 | Final score, never seen during training |
+
+### ✅ 98.05% accurate on 31,825 test photos
+
+Only 622 mistakes: 247 empty spots called taken, 375 taken spots called empty.
+
+---
+
+## 4b · Is the CNN worth it? A simpler baseline
+
+We also built a classic **Decision Tree** that can't learn its own features. Instead, we hand-picked 28 numbers per photo: a colour histogram, the amount of edges, and brightness.
+
+| Model | Test accuracy | Mistakes (of 31,825) |
+| --- | --- | --- |
+| Decision Tree (hand-made features) | 92.91% | 2,255 |
+| **CNN (learns its own features)** | **98.05%** | **622** |
+
+The CNN makes **3.6× fewer mistakes**. Learning features beats hand-picking them.
 
 ---
 
@@ -151,6 +174,7 @@ We also built a **rule-based bot** (plain if/else, no AI) and tested both on **5
 | --- | --- |
 | Camera must not move (spots are fixed boxes) | Find spot lines automatically |
 | Trained mostly on one toy car | More cars, more photos |
+| Base model used 20,000 of 94,493 training photos | Train on all of them, on a GPU |
 | One room, one light | Photos at different times of day |
 | One small lot | Multiple cameras for a real lot |
 
