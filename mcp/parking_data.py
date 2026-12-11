@@ -17,6 +17,15 @@ STATUS_PATH = Path(os.environ.get("PARKBOT_STATUS", Path(__file__).parent / "sta
 # If the detector hasn't written for this many seconds, we warn the user.
 STALE_AFTER_SECONDS = 60
 
+# GPS location of each lot's entrance, for Google Maps directions.
+# Sample spots in Brockport, NY: A is the village center on Main St, B is the
+# SUNY Brockport campus (approximate). Swap in the exact lot entrances later:
+# right-click the spot in Google Maps, then click the numbers to copy them.
+LOT_LOCATIONS = {
+    "A": (43.2142, -77.9394),
+    "B": (43.2130, -77.9530),
+}
+
 
 def load_status(path=None):
     """Read status.json from disk. Called fresh on every request (no caching).
@@ -80,3 +89,16 @@ def staleness_warning(status, now=None):
     if age > STALE_AFTER_SECONDS:
         return f"Data may be outdated: last camera update was {int(age)} seconds ago ({status['updated']})."
     return None
+
+
+def lot_location(lot):
+    """Latitude, longitude and a Google Maps directions link for a lot.
+    Returns {} if we don't know where the lot is."""
+    if lot not in LOT_LOCATIONS:
+        return {}
+    lat, lng = LOT_LOCATIONS[lot]
+    return {
+        "latitude": lat,
+        "longitude": lng,
+        "directions": f"https://www.google.com/maps/dir/?api=1&destination={lat},{lng}",
+    }

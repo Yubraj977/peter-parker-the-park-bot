@@ -61,6 +61,14 @@ def test_best_lot_tie_and_full(status_file):
     assert server.best_lot()["best_lot"] is None
 
 
+def test_location_in_every_tool(status_file):
+    lat, lng = parking_data.LOT_LOCATIONS["B"]
+    link = f"https://www.google.com/maps/dir/?api=1&destination={lat},{lng}"
+    for r in (server.get_occupancy("B"), server.free_spots("B"), server.best_lot()):
+        assert (r["latitude"], r["longitude"], r["directions"]) == (lat, lng, link)
+    assert all("latitude" in c for c in server.best_lot()["all_lots"])
+
+
 def test_unknown_lot(status_file):
     with pytest.raises(ValueError, match="Lot C doesn't exist; lots are A, B"):
         server.get_occupancy("C")

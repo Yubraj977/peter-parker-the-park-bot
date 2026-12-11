@@ -1,0 +1,16 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Test snapshots from camera.py (cam0 is the laptop webcam)
+cam*.jpg
+
+# Written by main.py on every scan
+lot_view.jpg
+*.tmp

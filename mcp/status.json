@@ -1,23 +1,19 @@
 {
-  "updated": "2026-12-05T09:46:15",
+  "updated": "2026-12-10T23:55:49",
   "lots": {
     "A": {
-      "A1": "taken",
+      "A1": "empty",
       "A2": "empty",
-      "A3": "taken",
-      "A4": "taken",
-      "A5": "empty",
-      "A6": "taken",
-      "A7": "taken"
+      "A3": "empty",
+      "A4": "empty",
+      "A5": "empty"
     },
     "B": {
       "B1": "empty",
       "B2": "empty",
-      "B3": "taken",
+      "B3": "empty",
       "B4": "empty",
-      "B5": "taken",
-      "B6": "empty",
-      "B7": "empty"
+      "B5": "empty"
     }
   }
 }
